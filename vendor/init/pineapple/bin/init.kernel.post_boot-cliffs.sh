@@ -80,4 +80,8 @@ do
 	echo 6000 > $qosprimelatflr/ipm_ceil
 done
 
+# Keep background work on the small cores, same as the stock script
+echo 0-2 > /dev/cpuset/background/cpus
+echo 0-3 > /dev/cpuset/system-background/cpus
+
 setprop vendor.post_boot.parsed 1
